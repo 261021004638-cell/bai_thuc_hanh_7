@@ -64,7 +64,9 @@ def tinh_tien_thua(hang, tong_tien, tien_khach_dua): # Hàm này Minh làm
     Returns:
         int: Số tiền thừa trả lại khách (đồng). Trả về số âm nếu khách đưa chưa đủ tiền.
     """
-    pass #thay code vào cái pass này
+    tien_phai_tra = tinh_tien_sau_giam(hang, tong_tien)
+    tien_thua = tien_khach_dua - tien_phai_tra
+    return tien_thua
 
 
 def goi_y_hang_the_toi_uu(tong_tien): # Hàm này Minh làm
@@ -79,4 +81,12 @@ def goi_y_hang_the_toi_uu(tong_tien): # Hàm này Minh làm
     Returns:
         str: Phương án tối ưu nhất ("A", "B", hoặc "Khong dang ky").
     """
-    pass #thay code vào cái pass này
+    chi_phi_khong_the = tong_tien
+    chi_phi_A = tinh_phi_the_va_hoa_don("A", tong_tien)
+    chi_phi_B = tinh_phi_the_va_hoa_don("B", tong_tien)
+    if chi_phi_khong_the <= chi_phi_A and chi_phi_khong_the <= chi_phi_B:
+        return "Không đăng ký"
+    elif chi_phi_A <= chi_phi_B:
+        return "Nên đăng ký thẻ hạng A"
+    else:
+        "Nên đăng ký thẻ hạng B"
