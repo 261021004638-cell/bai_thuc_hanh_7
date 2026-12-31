@@ -1,1 +1,1 @@
-# bai_thuc_hanh_7
+Học để thg l
