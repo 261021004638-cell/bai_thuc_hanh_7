@@ -1,1 +1,1 @@
-Học để thg l
+Làm đi con cho
