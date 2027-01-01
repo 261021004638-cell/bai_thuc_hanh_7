@@ -29,24 +29,17 @@ def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
     else:
         return 0
 
-def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Mạnh làm
-    """Tính tiền hóa đơn sau giảm giá.
-
-    Không cộng chi phí thẻ thành viên vào hóa đơn.
-
+def tinh_tien_loi_khi_dang_ki(hang, tong_tien): #Hàm này Mạnh làm
+    """Tính số tiền khách hàng tiết kiệm được(hoặc phải trả thêm) nếu đăng kí thẻ ngay
+    Lấy tổng hóa đơn ban đầu trừ đi tổng chi phí gồm phí thẻ và hóa đơn sau giảm.
     Args:
-        hang (str): "A" giảm 25%, "B" giảm 10%.
-        tong_tien (int): Tổng hóa đơn không âm, đơn vị đồng.
-
+        hang (str): Hạng thẻ dự định đăng kí ("A" hoặc "B").
+        tong_tien (int): tổng hóa đơn không âm, đơn vị đồng.
     Returns:
-        int: Số tiền phải trả sau giảm, làm tròn đến đồng.
+        int: số tiền chênh lệch (đồng). số dương là có lợi (tiết kiệm được)
+             số âm là bị lỗ thêm tiền so với không đăng kí.
     """
-    if hang == "A":
-        return round(tong_tien * 0.75)
-    elif hang == "B":
-        return round(tong_tien * 0.90)
-    else:
-        return tong_tien
+    
 
 def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     """Tính tổng tiền gồm hóa đơn sau giảm và phí đăng ký thẻ năm đầu.
