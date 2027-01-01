@@ -46,7 +46,6 @@ from thanh_vien import (
 def main():
     """Điều phối toàn bộ luồng thanh toán và tư vấn thẻ thành viên cho khách hàng."""
 
-    # Bước 1: Nhập và kiểm tra tổng số tiền hóa đơn
     while True:
         try:
             tong_tien = int(input("Nhập tổng tiền hóa đơn (đồng): "))
@@ -57,7 +56,6 @@ def main():
         except ValueError:
             print("Lỗi: Sai định dạng! Vui lòng nhập một số nguyên hợp lệ.")
 
-    # Bước 2: Lựa chọn hạng thẻ thành viên hiện có
     gioi_thieu_hang_the()
 
     while True:
