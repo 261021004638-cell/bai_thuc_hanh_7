@@ -1,4 +1,4 @@
-# ☕ Chương Trình Quản Lý & Tính Tiền Thẻ Thành Viên Quán Cà Phê
+# Chương Trình Quản Lý & Tính Tiền Thẻ Thành Viên Quán Cà Phê
 
 ## 1. Mô tả bài toán
 - **Mục tiêu:** Xây dựng chương trình Python hỗ trợ tính toán hóa đơn theo hạng thẻ thành viên, tính tiền thừa trả khách và gợi ý phương án đăng ký thẻ có lợi nhất.
