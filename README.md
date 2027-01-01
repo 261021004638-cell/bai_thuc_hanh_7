@@ -1,7 +1,7 @@
 # Chương Trình Quản Lý & Tính Tiền Thẻ Thành Viên Quán Cà Phê
 
 ## 1. Thành viên nhóm
-- **Họ và tên:** Tạ Quang Minh **MSV:** 261021004638
+- **Họ và tên:** Tạ Quang Minh (Trưởng nhóm) **MSV:** 261021004638
 - **Họ và tên:** Phạm Tiến Mạnh **MSV:** 261021003765
 
 ## 2. Mô tả bài toán
@@ -16,6 +16,7 @@
   - Kết quả kiểm tra tính hợp lệ của hóa đơn.
   - Số tiền được giảm, số tiền hóa đơn sau giảm (không gồm phí thẻ) và tổng tiền gồm cả phí đăng ký thẻ năm đầu.
   - Số tiền thừa cần trả lại khách (trả về số âm nếu khách đưa chưa đủ).
+  - Tính xem nếu đăng ký thẻ ngay thì khách hàng được lợi gì.
   - Gợi ý hạng thẻ tối ưu nhất cho khách hàng (`"Không đăng ký"`, `"Nên đăng ký thẻ hạng A"`, hoặc `"Nên đăng ký thẻ hạng B"`).
 
 ---
