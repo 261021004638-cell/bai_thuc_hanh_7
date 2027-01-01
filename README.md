@@ -1,6 +1,10 @@
 # Chương Trình Quản Lý & Tính Tiền Thẻ Thành Viên Quán Cà Phê
 
-## 1. Mô tả bài toán
+## 1. Thành viên nhóm
+- **Họ và tên:**Tạ Quang Minh **MSV:**261021004638
+- **Họ và tên:**Phạm Tiến Mạnh **MSV:**261021003765
+
+## 2. Mô tả bài toán
 - **Mục tiêu:** Xây dựng chương trình Python hỗ trợ tính toán hóa đơn theo hạng thẻ thành viên, tính tiền thừa trả khách và gợi ý phương án đăng ký thẻ có lợi nhất.
   - **Hạng A:** Phí 200.000 đồng/năm, giảm **25%** trên mỗi hóa đơn.
   - **Hạng B:** Phí 100.000 đồng/năm, giảm **10%** trên mỗi hóa đơn.
@@ -16,7 +20,7 @@
 
 ---
 
-## 2. Cấu trúc thư mục dự án
+## 3. Cấu trúc thư mục dự án
 ```text
 th07-the-thanh-vien/
 ├── thanh_vien.py        # Chứa toàn bộ các hàm xử lý nghiệp vụ thẻ thành viên
