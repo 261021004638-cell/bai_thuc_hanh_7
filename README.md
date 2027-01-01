@@ -1,8 +1,8 @@
 # Chương Trình Quản Lý & Tính Tiền Thẻ Thành Viên Quán Cà Phê
 
 ## 1. Thành viên nhóm
-- **Họ và tên:**Tạ Quang Minh **MSV:**261021004638
-- **Họ và tên:**Phạm Tiến Mạnh **MSV:**261021003765
+- **Họ và tên:** Tạ Quang Minh **MSV:** 261021004638
+- **Họ và tên:** Phạm Tiến Mạnh **MSV:** 261021003765
 
 ## 2. Mô tả bài toán
 - **Mục tiêu:** Xây dựng chương trình Python hỗ trợ tính toán hóa đơn theo hạng thẻ thành viên, tính tiền thừa trả khách và gợi ý phương án đăng ký thẻ có lợi nhất.
