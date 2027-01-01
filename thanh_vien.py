@@ -7,7 +7,7 @@ def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     Returns:
         bool: True nếu tong_tien >= 0, ngược lại False.
     """
-    pass #thay code vào cái pass này
+    return tong_tien >= 0
 
 
 def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
@@ -22,7 +22,12 @@ def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
     Returns:
         int: Số tiền được giảm (đồng).
     """
-    pass #thay code vào cái pass này
+    if hang == "A":
+        return round(tong_tien * 0.25)
+    elif hang == "B":
+        return round(tong_tien * 0.10)
+    else:
+        return 0
 
 def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Mạnh làm
     """Tính tiền hóa đơn sau giảm giá.
@@ -36,7 +41,12 @@ def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Mạnh làm
     Returns:
         int: Số tiền phải trả sau giảm, làm tròn đến đồng.
     """
-    pass #thay code vào cái pass này
+    if hang == "A":
+        return round(tong_tien * 0.75)
+    elif hang == "B":
+        return round(tong_tien * 0.90)
+    else:
+        return tong_tien
 
 def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     """Tính tổng tiền gồm hóa đơn sau giảm và phí đăng ký thẻ năm đầu.
