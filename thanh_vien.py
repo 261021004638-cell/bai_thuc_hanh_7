@@ -60,11 +60,15 @@ def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
         int: Tổng số tiền cần thanh toán bao gồm cả phí thẻ (đồng).
     """
     phi_the = 0
+    giam_gia = 0
     if hang == "A":
         phi_the = 200000
+        giam_gia = 0.25
     elif hang == "B":
         phi_the = 100000
-    tong_thanh_toan = phi_the + tong_tien
+        giam_gia = 0.1
+    
+    tong_thanh_toan = phi_the + int(round(tong_tien * (1 - giam_gia)))
     return tong_thanh_toan
 
 
@@ -101,9 +105,9 @@ def goi_y_hang_the_toi_uu(tong_tien): # Hàm này Minh làm
     chi_phi_khong_the = tong_tien
     chi_phi_A = tinh_phi_the_va_hoa_don("A", tong_tien)
     chi_phi_B = tinh_phi_the_va_hoa_don("B", tong_tien)
-    if chi_phi_khong_the <= chi_phi_A and chi_phi_khong_the <= chi_phi_B:
+    if chi_phi_khong_the < chi_phi_A and chi_phi_khong_the < chi_phi_B:
         return "Không đăng ký"
     elif chi_phi_A <= chi_phi_B:
         return "Nên đăng ký thẻ hạng A"
     else:
-        "Nên đăng ký thẻ hạng B"
+        return "Nên đăng ký thẻ hạng B"
