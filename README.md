@@ -23,8 +23,8 @@
 ## 3. Cấu trúc thư mục dự án
 ```text
 th07-the-thanh-vien/
-├── thanh_vien.py        # Chứa toàn bộ các hàm theo yêu cầu đề bài
-├── the_thanh_vien.py    # Chứa toàn 6 hàm xây dựng thêm (Mạnh 3 hàm đầu, Minh 3 hàm sau)
+├── the_thanh_vien.py    # Chứa toàn bộ các hàm theo yêu cầu đề bài
+├── thanh_vien.py        # Chứa toàn 6 hàm xây dựng thêm (Mạnh 3 hàm đầu, Minh 3 hàm sau)
 ├── kiem_tra.py          # Tệp kiểm thử độc lập các hàm trong thanh_vien.py
 ├── main.py              # Chạy toàn bộ dự án
 ├── .gitignore           # Bỏ qua file .env, __pycache__, file log
