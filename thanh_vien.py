@@ -1,3 +1,7 @@
+from the_thanh_vien import (
+    gioi_thieu_hang_the,
+    tinh_tien_sau_giam,
+)
 def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     """Kiểm tra xem giá trị hóa đơn có phải là số không âm hay không.
 
@@ -39,7 +43,14 @@ def tinh_tien_loi_khi_dang_ki(hang, tong_tien): #Hàm này Mạnh làm
         int: số tiền chênh lệch (đồng). số dương là có lợi (tiết kiệm được)
              số âm là bị lỗ thêm tiền so với không đăng kí.
     """
+    if tong_tien < 0:
+        return 0
     
+    phi_the = gioi_thieu_hang_the(hang)
+    tien_sau_giam = tinh_tien_sau_giam(hang, tong_tien)
+    tong_chi_phi = phi_the + tien_sau_giam
+    
+    return tong_tien - tong_chi_phi
 
 def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     """Tính tổng tiền gồm hóa đơn sau giảm và phí đăng ký thẻ năm đầu.
