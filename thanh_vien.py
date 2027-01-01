@@ -10,7 +10,7 @@ def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     pass #thay code vào cái pass này
 
 
-def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này mạnh làm
+def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
     """Tính riêng số tiền khách hàng được giảm trên hóa đơn.
 
     Gọi hàm lay_ty_le_giam(hang) để lấy tỷ lệ giảm giá, làm tròn đến đồng.
@@ -24,7 +24,7 @@ def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này mạnh làm
     """
     pass #thay code vào cái pass này
 
-def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Long làm
+def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Mạnh làm
     """Tính tiền hóa đơn sau giảm giá.
 
     Không cộng chi phí thẻ thành viên vào hóa đơn.
@@ -38,7 +38,7 @@ def tinh_tien_sau_giam(hang, tong_tien): # Hàm này Long làm
     """
     pass #thay code vào cái pass này
 
-def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Long làm
+def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     """Tính tổng tiền gồm hóa đơn sau giảm và phí đăng ký thẻ năm đầu.
 
     Phí thẻ: Hạng A là 200.000 đồng/năm, Hạng B là 100.000 đồng/năm.
@@ -49,7 +49,14 @@ def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Long làm
     Returns:
         int: Tổng số tiền cần thanh toán bao gồm cả phí thẻ (đồng).
     """
-    pass #thay code vào cái pass này
+    phi_the = 0
+    if hang == "A":
+        phi_the = 200000
+    elif hang == "B":
+        phi_the = 100000
+    tong_thanh_toan = phi_the + tong_tien
+    return tong_thanh_toan
+
 
 def tinh_tien_thua(hang, tong_tien, tien_khach_dua): # Hàm này Minh làm
     """Tính số tiền thừa cần trả lại cho khách hàng sau khi thanh toán hóa đơn đã giảm giá.
