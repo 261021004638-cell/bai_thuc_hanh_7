@@ -11,7 +11,16 @@ def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     Returns:
         bool: True nếu tong_tien >= 0, ngược lại False.
     """
-    return tong_tien >= 0
+    while True:
+        tong_tien = input("Nhập tổng tiền hóa đơn (đồng): ")
+        if tong_tien.startswith('-') and tong_tien[1:].isdigit():
+            print('Lỗi: Tổng tiền không được là số âm. Vui lòng nhập lại')
+        elif tong_tien.isdigit():
+                tong_tien = int(tong_tien)
+                break
+        else:
+            print('Lỗi: Sai định dạng! Vui lòng nhập số nguyên hợp lệ')
+    return tong_tien
 
 
 def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
@@ -45,8 +54,10 @@ def tinh_tien_loi_khi_dang_ki(hang, tong_tien): #Hàm này Mạnh làm
     """
     if tong_tien < 0:
         return 0
-    
-    phi_the = gioi_thieu_hang_the(hang)
+    if hang == "A":
+        phi_the = 200000
+    elif hang == "B":
+        phi_the = 100000
     tien_sau_giam = tinh_tien_sau_giam(hang, tong_tien)
     tong_chi_phi = phi_the + tien_sau_giam
     
@@ -76,7 +87,7 @@ def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     return tong_thanh_toan
 
 
-def tinh_tien_thua(hang, tong_tien, tien_khach_dua): # Hàm này Minh làm
+def tinh_tien_thua(hang, tong_tien, tien_khach_dua, dang_ky_moi = False): # Hàm này Minh làm
     """Tính số tiền thừa cần trả lại cho khách hàng sau khi thanh toán hóa đơn đã giảm giá.
 
     Gọi hàm tinh_tien_sau_giam(hang, tong_tien) để lấy số tiền khách phải trả.
@@ -89,7 +100,10 @@ def tinh_tien_thua(hang, tong_tien, tien_khach_dua): # Hàm này Minh làm
     Returns:
         int: Số tiền thừa trả lại khách (đồng). Trả về số âm nếu khách đưa chưa đủ tiền.
     """
-    tien_phai_tra = tinh_tien_sau_giam(hang, tong_tien)
+    if dang_ky_moi and hang in ("A","B"):
+        tien_phai_tra = tinh_phi_the_va_hoa_don(hang, tong_tien)
+    else:
+        tien_phai_tra = tinh_tien_sau_giam(hang, tong_tien)
     tien_thua = tien_khach_dua - tien_phai_tra
     return tien_thua
 
@@ -115,3 +129,5 @@ def goi_y_hang_the_toi_uu(tong_tien): # Hàm này Minh làm
         return "Nên đăng ký thẻ hạng A"
     else:
         return "Nên đăng ký thẻ hạng B"
+
+
