@@ -6,8 +6,8 @@ from thanh_vien import (
     tinh_so_tien_duoc_giam,
     tinh_tien_loi_khi_dang_ki,
 )
-
-test = [
+# danh sách test các hàm trong thanh_vien.py
+test = [ 
     ('tinh_phi_the_va_hoa_don("B", 120000)', tinh_phi_the_va_hoa_don("B", 120000), 208000),
     ('tinh_phi_the_va_hoa_don("A", 120000)', tinh_phi_the_va_hoa_don("A", 120000), 290000),
     ('tinh_tien_thua("A", 120000, 100000)', tinh_tien_thua("A", 120000, 100000), 10000),
@@ -32,6 +32,6 @@ test = [
 
 ]
 
-for ten_test, thuc_te,mong_doi in test:
-    trang_thai = "Đạt" if thuc_te == mong_doi else "Lỗi"
+for ten_test, thuc_te,mong_doi in test: # chạy từng test case và in ra kết quả
+    trang_thai = "Đạt" if thuc_te == mong_doi else "Lỗi" # so sánh kết quả thực tế với kết quả mong đợi
     print(f"[{trang_thai}] {ten_test} -> thực tế: {thuc_te} | mong đợi: {mong_doi}")

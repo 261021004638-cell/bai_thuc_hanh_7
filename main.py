@@ -46,23 +46,24 @@ from the_thanh_vien import(
     tinh_tien_sau_giam,
     chon_hang_the
 )
+# nhập tổng tiền và kiểm tra hợp lệ
 tong_tien =0
 tong_tien = kiem_tra_hop_le_so_tien(tong_tien)
 
 while True:
     hang = input(f'Chọn hạng thẻ hiện có (A, B, nhập "khong" nếu không có thẻ: ').strip().upper()
-    if hang in ("A", "B", "K","KO","KHONG"):
+    if hang in ("A", "B", "K","KO","KHONG"): # kiểm tra nếu hạng thẻ hợp lệ hoặc không có thẻ
         break
     print(f'Lỗi: Chỉ được nhập "A", "B" hoặc "khong" nếu không có thẻ')
 
-if hang in ("K","KO","KHONG"):
+if hang in ("K","KO","KHONG"): # kiểm tra nếu không có thẻ thì hiện thông báo không có thẻ và tổng tiền
     print(f"Bạn chọn không có thẻ. Tổng tiền hóa đơn: {tong_tien:,} VNĐ.")
-else:
+else: # nếu có thẻ thì thông báo hạng thẻ và tổng hóa đơn
     print(f"Bạn đã chọn hạng thẻ {hang}. Tổng tiền hóa đơn: {tong_tien:,} VNĐ.")
 
-if isinstance(hang, str):
+if isinstance(hang, str): # kiểm tra hạng thẻ có phải là chuỗi không
     hang = hang.strip().upper()
-if hang == "A" or hang == "B":
+if hang == "A" or hang == "B": # kiểm tra nếu hạng A hoặc B thì tính tiền được giảm và tiền khách cần thanh toán
     so_tien_giam = tinh_so_tien_duoc_giam(hang, tong_tien)
     print(f"Số tiền được giảm (hạng {hang}): {so_tien_giam:,.0f} VNĐ")
 
@@ -72,15 +73,15 @@ if hang == "A" or hang == "B":
     tien_khach_dua = float(input("Nhập số tiền khách đưa: "))
     tien_thua = tinh_tien_thua(hang, tong_tien, tien_khach_dua)
 
-    if tien_thua >= 0:
+    if tien_thua >= 0: 
         print(f"Tiền thừa trả lại khách: {tien_thua:,.0f} VNĐ")
     else:
         print(f"Số tiền khách còn thiếu: {abs(tien_thua):,.0f}")
 
-else:
+else: # nếu không có thẻ thì gợi ý hạng thẻ tối ưu và tính tiền lời khi đăng ký thẻ
     goi_y = goi_y_hang_the_toi_uu(tong_tien)
     print(f"Gợi ý tối ưu:\n {goi_y}")
-    for i in ("A","B"):
+    for i in ("A","B"): # kiểm tra từng hạng thẻ A và B để tính tiền lời khi đăng ký thẻ
         chenh_lech = tinh_tien_loi_khi_dang_ki(i, tong_tien)
         if chenh_lech > 0:
             print(f"Khi đăng ký hạng {i}, tiết kiệm được {chenh_lech:,.0f} VNĐ")
@@ -88,13 +89,13 @@ else:
             print(f"Khi đăng ký hạng {i}, tốn thêm {abs(chenh_lech):,.0f} VNĐ")
         else:
             print(f"Khi đăng ký hạng {i}, hòa vốn (0 VNĐ)")
-    while True:
+    while True: # hỏi khách có muốn đăng ký thẻ mới không và xử lý theo lựa chọn
         dang_ky = input("Bạn có muốn đăng ký thẻ mới không? (YES/NO): ").strip().lower()
-        if dang_ky in ("co","c","y","yes"):
+        if dang_ky in ("co","c","y","yes"): # kiểm tra khách có đăng ký thẻ mới thì gọi hàm chon_hang_the() để chọn hạng thẻ và tính tiền phải trả
             hang_moi = chon_hang_the()
-            if isinstance(hang_moi, str):
+            if isinstance(hang_moi, str): # kiểm tra hạng thẻ mới có phải là chuỗi không
                 hang_moi = hang_moi.strip().upper()
-                if hang_moi == "A" or hang_moi == "B":
+                if hang_moi == "A" or hang_moi == "B": # kiểm tra nếu hạng A hoặc B thì tính tiền được giảm và tiền khách cần thanh toán
                     so_tien_giam = tinh_so_tien_duoc_giam(hang_moi, tong_tien)
                     print(f"Số tiền được giảm (hạng {hang_moi}): {so_tien_giam:,.0f} VNĐ")
                     tong_thanh_toan = tinh_phi_the_va_hoa_don(hang_moi, tong_tien)
@@ -107,7 +108,7 @@ else:
                     else:
                         print(f"Số tiền khách còn thiếu: {abs(tien_thua):,.0f}")
                     break
-                else:
+                else: # khách không chọn thẻ thì giữ nguyên hóa đơn ban đầu và tính tiền thừa
                     print("Chưa chọn hạng thẻ hợp lệ, giữ nguyên hóa đơn ban đầu.")
                     tong_thanh_toan = tong_tien
                     print(f"Tổng tiền khách cần thanh toán: {tong_thanh_toan:,.0f}")        
@@ -119,7 +120,7 @@ else:
                     else:
                         print(f"Số tiền khách còn thiếu: {abs(tien_thua):,.0f}")
                 break
-        elif dang_ky in ("n", "no","k","ko","khong"):
+        elif dang_ky in ("n", "no","k","ko","khong"): # nếu khách không đăng ký thì giữ nguyên hóa đơn ban đầu và tính tiền thừa
             print("Số tiền được giảm giá: 0 VNĐ")
             tien_khach_dua = float(input("Nhập số tiền khách đưa: "))
             tong_thanh_toan = tong_tien
