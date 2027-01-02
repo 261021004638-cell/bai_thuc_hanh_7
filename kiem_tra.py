@@ -12,6 +12,8 @@ test = [
     ('tinh_phi_the_va_hoa_don("A", 120000)', tinh_phi_the_va_hoa_don("A", 120000), 290000),
     ('tinh_tien_thua("A", 120000, 100000)', tinh_tien_thua("A", 120000, 100000), 10000),
     ('tinh_tien_thua("A", 120000, 50000)', tinh_tien_thua("A", 120000, 50000), -40000),
+    ('tinh_tien_thua("B", 120000, 100000)', tinh_tien_thua("B", 120000, 100000), 20000),
+    ('tinh_tien_thua("B", 120000, 50000)', tinh_tien_thua("B", 120000, 50000), -30000),
     ("goi_y_hang_the_toi_uu(500000)", goi_y_hang_the_toi_uu(500000), "Không đăng ký"),
     ("goi_y_hang_the_toi_uu(2000000)", goi_y_hang_the_toi_uu(2000000), "Nên đăng ký thẻ hạng A"),
     ("kiem_tra_hop_so_tien(-50000)", kiem_tra_hop_le_so_tien(-50000), False),
