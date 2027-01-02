@@ -19,11 +19,12 @@ def chon_hang_the():
         str: "A" hoặc "B"
     """
     gioi_thieu_hang_the()
-    hang = input("Mời bạn chọn hạng thẻ (A hoặc B): ")
-    while hang != "A" and hang != "B":
-        print("Lựa chọn không hợp lệ, vui lòng nhập lại")
-        hang = input("Mời bạn chọn hạng thẻ (A hoặc B): ")
-
+    while True:
+        hang = input("Mời bạn chọn hạng thẻ (A hoặc B): ").strip().upper()
+        if hang == "A" or hang == "B":
+            break
+        else:
+            print("Lựa chọn không hợp lệ, yêu cầu nhập lại!")
     return hang
 
 def tinh_tien_sau_giam(hang, tong_tien):
@@ -42,7 +43,3 @@ def tinh_tien_sau_giam(hang, tong_tien):
         tien_sau_giam = tong_tien
     return round(tien_sau_giam)
 
-hang_da_chon = chon_hang_the()
-tong_tien = int(input("Nhập tổng tiền hóa đơn (đồng): "))
-phai_tra = tinh_tien_sau_giam(hang_da_chon, tong_tien)
-print("Số tiền phải trả là",phai_tra,"đồng")
