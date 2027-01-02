@@ -4,6 +4,7 @@ from thanh_vien import (
     tinh_tien_thua,
     goi_y_hang_the_toi_uu,
     tinh_so_tien_duoc_giam,
+    tinh_tien_loi_khi_dang_ki,
 )
 
 test = [
@@ -17,6 +18,13 @@ test = [
     ("kiem_tra_hop_so_tien(50000)", kiem_tra_hop_le_so_tien(50000), True),
     ("tinh_so_tien_duoc_giam('A',120000)", tinh_so_tien_duoc_giam('A',120000), 30000),
     ("tinh_so_tien_duoc_giam('B',120000)", tinh_so_tien_duoc_giam('B',120000), 12000),
+    ("tinh_tien_loi_khi_dang_ki('A', 1000000)", tinh_tien_loi_khi_dang_ki('A', 1000000), 50000),
+    ("tinh_tien_loi_khi_dang_ki('A',800000)", tinh_tien_loi_khi_dang_ki('A',800000), 0),
+    ("tinh_tien_loi_khi_dang_ki('A', 500000)", tinh_tien_loi_khi_dang_ki('A',500000), -25000),
+    ("tinh_tien_loi_khi_dang_ki('B', 500000)", tinh_tien_loi_khi_dang_ki('B',500000), 0),
+    ("tinh_tien_loi_khi_dang_ki('B', 200000)", tinh_tien_loi_khi_dang_ki('B',200000), -20000),
+    ("tinh_tien_loi_khi_dang_ki('B', 100000)", tinh_tien_loi_khi_dang_ki('B',100000), -10000),
+
 
 
 ]
