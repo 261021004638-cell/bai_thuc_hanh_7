@@ -2,7 +2,7 @@ from the_thanh_vien import (
     gioi_thieu_hang_the,
     tinh_tien_sau_giam,
 )
-def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
+def kiem_tra_hop_le_so_tien(tong_tien): 
     """Kiểm tra xem giá trị hóa đơn có phải là số không âm hay không.
 
     Args:
@@ -11,7 +11,7 @@ def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     Returns:
         bool: True nếu tong_tien >= 0, ngược lại False.
     """
-    while True:
+    while True: 
         tong_tien = input("Nhập tổng tiền hóa đơn (đồng): ")
         if tong_tien.startswith('-') and tong_tien[1:].isdigit():
             print('Lỗi: Tổng tiền không được là số âm. Vui lòng nhập lại')
@@ -23,7 +23,7 @@ def kiem_tra_hop_le_so_tien(tong_tien): # Hàm này Mạnh làm
     return tong_tien
 
 
-def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
+def tinh_so_tien_duoc_giam(hang, tong_tien): 
     """Tính riêng số tiền khách hàng được giảm trên hóa đơn.
 
     Gọi hàm lay_ty_le_giam(hang) để lấy tỷ lệ giảm giá, làm tròn đến đồng.
@@ -42,7 +42,7 @@ def tinh_so_tien_duoc_giam(hang, tong_tien): # Hàm này Mạnh làm
     else:
         return 0
 
-def tinh_tien_loi_khi_dang_ki(hang, tong_tien): #Hàm này Mạnh làm
+def tinh_tien_loi_khi_dang_ki(hang, tong_tien): 
     """Tính số tiền khách hàng tiết kiệm được(hoặc phải trả thêm) nếu đăng kí thẻ ngay
     Lấy tổng hóa đơn ban đầu trừ đi tổng chi phí gồm phí thẻ và hóa đơn sau giảm.
     Args:
@@ -63,7 +63,7 @@ def tinh_tien_loi_khi_dang_ki(hang, tong_tien): #Hàm này Mạnh làm
     
     return tong_tien - tong_chi_phi
 
-def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
+def tinh_phi_the_va_hoa_don(hang, tong_tien):
     """Tính tổng tiền gồm hóa đơn sau giảm và phí đăng ký thẻ năm đầu.
 
     Phí thẻ: Hạng A là 200.000 đồng/năm, Hạng B là 100.000 đồng/năm.
@@ -74,6 +74,7 @@ def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     Returns:
         int: Tổng số tiền cần thanh toán bao gồm cả phí thẻ (đồng).
     """
+    # 
     phi_the = 0
     giam_gia = 0
     if hang == "A":
@@ -87,7 +88,7 @@ def tinh_phi_the_va_hoa_don(hang, tong_tien): #Hàm này Minh làm
     return tong_thanh_toan
 
 
-def tinh_tien_thua(hang, tong_tien, tien_khach_dua, dang_ky_moi = False): # Hàm này Minh làm
+def tinh_tien_thua(hang, tong_tien, tien_khach_dua, dang_ky_moi = False): 
     """Tính số tiền thừa cần trả lại cho khách hàng sau khi thanh toán hóa đơn đã giảm giá.
 
     Gọi hàm tinh_tien_sau_giam(hang, tong_tien) để lấy số tiền khách phải trả.
@@ -108,7 +109,7 @@ def tinh_tien_thua(hang, tong_tien, tien_khach_dua, dang_ky_moi = False): # Hàm
     return tien_thua
 
 
-def goi_y_hang_the_toi_uu(tong_tien): # Hàm này Minh làm
+def goi_y_hang_the_toi_uu(tong_tien): 
     """Gợi ý phương án thanh toán có lợi nhất cho khách hàng dựa trên tổng hóa đơn.
 
     So sánh tổng chi phí giữa việc không đăng ký thẻ, đăng ký Hạng A và đăng ký Hạng B
