@@ -33,10 +33,6 @@
         None: Chỉ thực hiện tương tác nhập/xuất thông tin và thanh toán trên console.
     """
 
-#Lưu ý nhỏ khi bạn ghép 2 file để chạy:
-# Hai file đang có chung hàm `tinh_tien_sau_giam`, bạn chỉ nên giữ lại một bản để tránh trùng lặp[cite: 1, 2].
-# Hàm `goi_y_hang_the_toi_uu(tong_tien)` trong file `thanh_vien.py` hiện trả về các chuỗi `"Không đăng ký"`, `"Nên đăng ký thẻ hạng A"`, `
-# "Nên đăng ký thẻ hạng B"` (khác một chút so với docstring mô tả trả về `"A"`, `"B"`, `"Khong dang ky"`), bạn chú ý khớp chuỗi nếu có dùng `if/else` kiểm tra kết quả trả về trong hàm `main`[cite: 1].
 from thanh_vien import(
     kiem_tra_hop_le_so_tien,
     tinh_phi_the_va_hoa_don,
